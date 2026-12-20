@@ -7,13 +7,13 @@ module.exports = function authHandler(db) {
   const key = process.env.JWT_SECRET === undefined ? randomBytes(32) : Buffer.from(process.env.JWT_SECRET);
   if (key.length < 32) throw Error('JWT_SECRET requires at least 32 bytes');
   const attempts = new Map();
-  return async (req, route, send, res) => {
+  return async (req, route, send, res, authorized) => {
     if (req.method === 'POST' && req.headers.origin && req.headers.origin !== 'http://' + req.headers.host)
       return send(403,{error:'Invalid origin'});
-    const cookie = 'session=';
+    const cookie = 'step_jwt=';
     const flags = '; HttpOnly; SameSite=Strict; Path=/; Max-Age=';
-    if (route === '/api/me' || route === '/api/logout') {
-      const token = !req.headers.authorization ? /(?:^|;\s*)session=([^;]+)/.exec(req.headers.cookie || "")?.[1] : /^Bearer (\S+)$/i.exec(req.headers.authorization || '')?.[1];
+    if (authorized || route === '/api/me' || route === '/api/logout') {
+      const token = !req.headers.authorization ? /(?:^|;\s*)step_jwt=([^;]+)/.exec(req.headers.cookie || "")?.[1] : /^Bearer (\S+)$/i.exec(req.headers.authorization || '')?.[1];
       const reject = () => send(401,{error:'Invalid session'});
       if (!token) return reject();
       let payload;
@@ -28,7 +28,7 @@ module.exports = function authHandler(db) {
         res.setHeader('Set-Cookie',cookie + flags + '0');
         return send(200,{ok:true});
       }
-      return send(200,user);
+      return authorized ? authorized(user) : send(200,user);
     }
     const ip = req.socket.remoteAddress;
     let limit = attempts.get(ip);

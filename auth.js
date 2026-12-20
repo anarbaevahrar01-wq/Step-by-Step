@@ -27,32 +27,7 @@ form.onsubmit = async event => {
   finally { button.disabled = false; }
 };
 
-const profile = document.querySelector('#profile');
-const card = form.closest('section');
-const errorBox = document.querySelector('#error');
-if (location.pathname === '/account') {
-  card.hidden = true;
-  profile.hidden = false;
-  document.title = 'Личный кабинет — Step by Step';
-  fetch('/api/me').then(async response => {
-    if (response.status === 401) return location.replace('/register');
-    if (!response.ok) throw Error();
-    const user = await response.json();
-    document.querySelector('#username').textContent = 'Привет, ' + user.name + '!';
-    document.querySelector('#email').textContent = user.email;
-  }).catch(() => { errorBox.textContent = 'Не удалось загрузить профиль. Обновите страницу.'; });
-} else {
-  if (location.search === '?login') document.querySelector('#switch').click();
-  fetch('/api/me').then(r => {
-    if (r.ok) location.replace('/account');
-  }).catch(() => {});
-}
-document.querySelector('#logout').onclick = async () => {
-  try {
-    const response = await fetch('/api/logout', {method:'POST'});
-    if (!response.ok && response.status !== 401) throw Error();
-    location.replace('/register?login');
-  } catch {
-    errorBox.textContent = 'Не удалось выйти. Попробуйте ещё раз.';
-  }
-};
+if (location.search === '?login') document.querySelector('#switch').click();
+fetch('/api/me').then(r => {
+  if (r.ok) location.replace('/account');
+}).catch(() => {});

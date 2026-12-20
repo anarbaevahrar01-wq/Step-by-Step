@@ -11,7 +11,11 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
   const auth = require('./auth.cjs')(db);
   const assets = new Map([['/', 'index.html'], ['/index.html','index.html'], ['/styles.css','styles.css'], ['/script.js','script.js']]);
   assets.set('/register','register.html');
-  assets.set('/account','register.html');
+  assets.set('/account','tracker.html');
+  assets.set('/tracker','tracker.html');
+  assets.set('/tracker.js','tracker.js');
+  assets.set('/dashboard.css','dashboard.css');
+  const dashboard = require('./dashboard.cjs');
   assets.set('/auth.js','auth.js');
   assets.set('/account.css','account.css');
   const server = http.createServer(async (req, res) => {
@@ -25,6 +29,10 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
       const route = req.url.split('?')[0];
       if ((req.method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(route)) ||
           (req.method === 'GET' && route === '/api/me')) return await auth(req,route,send,res);
+      if ((req.method === 'GET' && route === '/api/dashboard') ||
+          (req.method === 'POST' && ['/api/profile','/api/goal','/api/workouts'].includes(route))) {
+        return await auth(req,route,send,res,user => dashboard(db,user,req,route,send));
+      }
       if (req.method === 'GET' && route === '/api/health') {
         db.prepare('SELECT id FROM users LIMIT 1').get();
         return send(200, {status:'ok', database:'sqlite'});

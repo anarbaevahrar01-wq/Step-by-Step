@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дневник — Step by Step</title><link rel="stylesheet" href="styles.css"></head>
+<body class="dashboard"><link rel="stylesheet" href="dashboard.css"><main class="section-shell" style="padding:40px 0;max-width:1100px">
+<a href="/">Step by Step · Главная</a><h1 style="font-size:2.4rem;margin:30px 0">Мой прогресс</h1>
+<p>Твои параметры, цели и тренировки сохраняются в личном кабинете.</p>
+<p id="status" role="status"></p>
+<section class="stats" aria-label="Статистика"><article><span>Всего тренировок</span><strong id="total">—</strong><small>Каждый шаг считается</small></article><article><span>Минут активности</span><strong id="minutes">—</strong><small>Время для себя</small></article><article><span>За последние 7 дней</span><strong id="week">—</strong><small>Твой собственный ритм</small></article></section>
+<section class="profile-panel" aria-labelledby="profile-title">
+  <h2 id="profile-title">Мои параметры</h2>
+  <form id="profile">
+    <label>Рост, см<input type="number" name="height_cm" inputmode="decimal" min="30" max="300" step="0.1" placeholder="170"></label>
+    <label>Вес, кг<input type="number" name="weight_kg" inputmode="decimal" min="1" max="700" step="0.1" placeholder="65,5"></label>
+    <label>Возраст, лет<input type="number" name="age" inputmode="numeric" min="1" max="130" placeholder="20"></label>
+    <button class="button button-dark" disabled>Сохранить параметры</button>
+  </form>
+  <p id="profile-status" role="status">Загрузка параметров…</p>
+</section>
+<div class="workspace"><section class="goal-panel">
+<h2 style="font-size:1.5rem">Цель</h2><form id="goal" style="display:grid;gap:12px;margin:20px 0">
+<label>Название <input name="title" required maxlength="120"></label><label>Всего тренировок <input name="target" type="number" min="1" max="1000" required></label><button class="button button-dark">Сохранить цель</button></form>
+<p id="progress"></p><progress id="bar" max="100" value="0" style="width:100%" aria-label="Прогресс по цели"></progress>
+<p class="encouragement">Не обязательно спешить. Главное — продолжать.</p></section><section class="workout-panel">
+<h2 style="font-size:1.5rem;margin-top:30px">Записать тренировку</h2><form id="workout" style="display:grid;gap:12px;margin:20px 0">
+<label>Тренировка <input name="title" required maxlength="120"></label><label>Минут <input name="minutes" type="number" min="1" max="1440" required></label><label>Дата <input name="date" type="date" required></label><button class="button button-dark">Добавить запись</button></form>
+</section></div><section class="journal"><h2 style="font-size:1.5rem">История активности</h2><p>Твои маленькие победы в одном месте.</p><ul id="history"></ul></section><footer>Step by Step · Двигайся в своём темпе</footer></main><script src="tracker.js"></script></body></html>
