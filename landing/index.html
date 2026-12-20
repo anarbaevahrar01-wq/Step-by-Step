@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Step by Step — адаптивный фитнес и наглядный трекинг прогресса.">
+  <title>Step by Step — движение, которое подходит тебе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Step by Step — главная">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Step by Step</span>
+    </a>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span>
+      <span class="sr-only">Открыть меню</span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+      <a href="#how">Как это работает</a>
+      <a href="#progress">Прогресс</a>
+      <a href="#features">Возможности</a>
+    </nav>
+
+    <a class="button button-small button-dark header-cta" href="#start">Начать путь</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> Фитнес, который меняется вместе с тобой</p>
+        <h1>Твой темп.<br><em>Твой прогресс.</em></h1>
+        <p class="hero-lead">Step by Step превращает данные о твоём самочувствии и активности в понятный план — без перегрузок, чувства вины и универсальных программ.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#start">Собрать мой план</a>
+          <a class="text-link" href="#how">Посмотреть, как работает <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-notes" aria-label="Преимущества">
+          <li><span>01</span> Адаптация под состояние</li>
+          <li><span>02</span> Прогресс без давления</li>
+          <li><span>03</span> Данные в одном месте</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Пример персонального дашборда">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="dashboard-card">
+          <div class="dashboard-top">
+            <div>
+              <p class="micro-label">Сегодня, 26 ноября</p>
+              <h2>Добрый день, Алия</h2>
+            </div>
+            <div class="avatar">А</div>
+          </div>
+
+          <div class="readiness">
+            <div class="score-ring" style="--score: 78">
+              <div><strong>78</strong><span>готовность</span></div>
+            </div>
+            <div class="readiness-copy">
+              <span class="status"><i></i> Хороший ресурс</span>
+              <h3>Можно двигаться активнее</h3>
+              <p>Мы добавили темп, но сохранили комфортную нагрузку.</p>
+            </div>
+          </div>
+
+          <div class="today-plan">
+            <div class="plan-heading">
+              <span>План на сегодня</span>
+              <span>28 минут</span>
+            </div>
+            <div class="activity-row">
+              <div class="activity-icon">↗</div>
+              <div><strong>Функциональная тренировка</strong><span>Средняя интенсивность</span></div>
+              <button type="button" aria-label="Начать тренировку">Начать</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-card streak-card">
+          <span>Серия</span><strong>12 дней</strong><small>личный ритм</small>
+        </div>
+        <div class="floating-card pulse-card">
+          <span class="pulse-dot"></span><div><strong>Пульс 82</strong><small>в зоне восстановления</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="principles section-shell">
+      <div class="section-intro reveal">
+        <p class="eyebrow dark"><span></span> Новый подход</p>
+        <h2>Не заставляем.<br><em>Помогаем продолжать.</em></h2>
+      </div>
+      <div class="principle-grid">
+        <article class="principle reveal">
+          <span class="principle-number">01</span>
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M11 34h9l5-14 9 28 7-20 5 6h7"/>
+              <circle cx="11" cy="34" r="3"/>
+              <circle cx="53" cy="34" r="3"/>
+            </svg>
+          </div>
+          <h3>Считываем контекст</h3>
+          <p>Учитываем сон, самочувствие, прошлую нагрузку и твой текущий уровень.</p>
+        </article>
+        <article class="principle reveal">
+          <span class="principle-number">02</span>
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="13" cy="46" r="5"/>
+              <circle cx="50" cy="15" r="5"/>
+              <path d="M18 44c10-2 8-13 17-15 6-2 11 2 13-9"/>
+              <path d="m40 17 10-2 1 10"/>
+            </svg>
+          </div>
+          <h3>Меняем маршрут</h3>
+          <p>План автоматически становится легче или сложнее, когда это действительно нужно.</p>
+        </article>
+        <article class="principle reveal">
+          <span class="principle-number">03</span>
+          <div class="principle-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M10 51V13M10 51h45"/>
+              <path d="m17 42 10-11 9 5 14-18"/>
+              <circle cx="17" cy="42" r="3"/>
+              <circle cx="27" cy="31" r="3"/>
+              <circle cx="36" cy="36" r="3"/>
+              <circle cx="50" cy="18" r="3"/>
+            </svg>
+          </div>
+          <h3>Показываем движение</h3>
+          <p>Переводим цифры в ясную картину прогресса, которую легко понять и приятно видеть.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="progress" class="progress-section section-shell">
+      <div class="progress-panel reveal">
+        <div class="progress-copy">
+          <p class="eyebrow light"><span></span> Прогресс без шума</p>
+          <h2>Видишь не только результат, <em>но и путь.</em></h2>
+          <p>Смотри, как меняются выносливость, регулярность и самочувствие. Отмечай маленькие победы — именно они создают устойчивый результат.</p>
+          <div class="metric-tabs" role="tablist" aria-label="Показатель графика">
+            <button class="active" type="button" data-metric="energy">Энергия</button>
+            <button type="button" data-metric="activity">Активность</button>
+            <button type="button" data-metric="regularity">Регулярность</button>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><span>Динамика за 7 дней</span><strong id="metric-value">+18%</strong></div>
+            <span class="chart-badge">Устойчивый рост</span>
+          </div>
+          <div class="chart-area" aria-label="График роста показателя">
+            <div class="chart-grid"><i></i><i></i><i></i><i></i></div>
+            <svg viewBox="0 0 620 230" role="img" aria-label="Линия прогресса">
+              <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#baff66" stop-opacity=".35"/><stop offset="1" stop-color="#baff66" stop-opacity="0"/></linearGradient></defs>
+              <path id="area-path" class="area-path" d="M10 185 C75 170 85 145 145 155 S220 120 280 128 S360 92 420 104 S500 54 610 42 L610 225 L10 225 Z"/>
+              <path id="line-path" class="line-path" d="M10 185 C75 170 85 145 145 155 S220 120 280 128 S360 92 420 104 S500 54 610 42"/>
+              <circle cx="610" cy="42" r="7"/>
+            </svg>
+            <div class="chart-labels"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          </div>
+          <div class="chart-summary"><span>Твой организм хорошо реагирует на текущий темп.</span><strong>Продолжай так же</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features section-shell">
+      <div class="section-intro centered reveal">
+        <p class="eyebrow dark"><span></span> Всё необходимое</p>
+        <h2>Одна система.<br><em>Твой личный ритм.</em></h2>
+      </div>
+      <div class="feature-list">
+        <article class="feature-row reveal"><span>01</span><h3>Адаптивные тренировки</h3><p>Сложность меняется на основе обратной связи и истории активности.</p><div class="feature-pill">Персонально</div></article>
+        <article class="feature-row reveal"><span>02</span><h3>Трекер самочувствия</h3><p>Короткая ежедневная отметка помогает точнее подобрать нагрузку.</p><div class="feature-pill">1 минута</div></article>
+        <article class="feature-row reveal"><span>03</span><h3>Наглядная аналитика</h3><p>Важные изменения собраны в понятные графики без перегруженных таблиц.</p><div class="feature-pill">Просто</div></article>
+        <article class="feature-row reveal"><span>04</span><h3>Устойчивые привычки</h3><p>Мягкие напоминания поддерживают регулярность и не создают давление.</p><div class="feature-pill">Бережно</div></article>
+      </div>
+    </section>
+
+    <section id="start" class="cta-section section-shell reveal">
+      <div class="cta-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="eyebrow light"><span></span> Первый шаг — самый важный</p>
+      <h2>Начни двигаться<br><em>в своём темпе.</em></h2>
+      <p>Ответь на несколько вопросов — и получи первый адаптивный план.</p>
+      <a class="button button-primary" href="/register">Попробовать Step by Step</a>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Step by Step</span></a>
+    <p>Адаптивный фитнес для устойчивого прогресса.</p>
+    <span>© 2026 Step by Step</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
