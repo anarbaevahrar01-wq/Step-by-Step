@@ -1,0 +1,6 @@
+{
+  "name": "step-by-step",
+  "private": true,
+  "scripts": { "start": "node backend/server.cjs", "test": "node --test backend/server.test.cjs" },
+  "engines": { "node": ">=24" }
+}
