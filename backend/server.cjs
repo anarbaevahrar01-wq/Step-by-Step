@@ -10,6 +10,10 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
   db.exec(readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
   const auth = require('./auth.cjs')(db);
   const assets = new Map([['/', 'index.html'], ['/index.html','index.html'], ['/styles.css','styles.css'], ['/script.js','script.js']]);
+  assets.set('/register','register.html');
+  assets.set('/account','register.html');
+  assets.set('/auth.js','auth.js');
+  assets.set('/account.css','account.css');
   const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type','application/json; charset=utf-8');
     res.setHeader('Cache-Control','no-store');
@@ -20,7 +24,7 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
     try {
       const route = req.url.split('?')[0];
       if ((req.method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(route)) ||
-          (req.method === 'GET' && route === '/api/me')) return await auth(req,route,send);
+          (req.method === 'GET' && route === '/api/me')) return await auth(req,route,send,res);
       if (req.method === 'GET' && route === '/api/health') {
         db.prepare('SELECT id FROM users LIMIT 1').get();
         return send(200, {status:'ok', database:'sqlite'});

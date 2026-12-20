@@ -33,3 +33,19 @@ test('registration, login, bearer session and revocation', async t => {
   assert.equal((await me(token)).status,401);
   assert.equal((await me(login.token)).status,200);
 });
+test('landing, registration, logout and login via cookie', async t => {
+  const request = await start(t);
+  assert.match(await (await request('/')).text(), /href="\/register">Попробовать/);
+  for (const path of ['/register','/auth.js','/account.css','/account'])
+    assert.equal((await request(path)).status,200);
+  for (const route of ['register','login']) {
+    const r = await request('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:'Demo',email:'demo@example.org',password:'demo-12345'})});
+    const cookie = r.headers.get('set-cookie');
+    assert.match(cookie,/HttpOnly/);
+    const headers = {cookie:cookie.split(';')[0]};
+    assert.equal((await (await request('/api/me',{headers})).json()).name,'Demo');
+    assert.equal((await request('/api/logout',{method:'POST',headers})).status,200);
+    assert.equal((await request('/api/me',{headers})).status,401);
+  }
+});
