@@ -8,6 +8,7 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
   const db = new DatabaseSync(dbPath);
   db.exec('PRAGMA foreign_keys=ON');
   db.exec(readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+  const auth = require('./auth.cjs')(db);
   const assets = new Map([['/', 'index.html'], ['/index.html','index.html'], ['/styles.css','styles.css'], ['/script.js','script.js']]);
   const server = http.createServer(async (req, res) => {
     res.setHeader('Content-Type','application/json; charset=utf-8');
@@ -18,6 +19,8 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
     };
     try {
       const route = req.url.split('?')[0];
+      if ((req.method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(route)) ||
+          (req.method === 'GET' && route === '/api/me')) return await auth(req,route,send);
       if (req.method === 'GET' && route === '/api/health') {
         db.prepare('SELECT id FROM users LIMIT 1').get();
         return send(200, {status:'ok', database:'sqlite'});
@@ -39,3 +42,4 @@ function createApp(dbPath = path.join(__dirname, 'data', 'app.sqlite')) {
 }
 if (require.main === module) createApp().listen(Number(process.env.PORT || 3000), '127.0.0.1');
 module.exports = {createApp};
+
